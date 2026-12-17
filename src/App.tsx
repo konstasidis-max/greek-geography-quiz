@@ -84,7 +84,6 @@ const questions: Question[] = [
             { answerText: 'Αρκαδίας', isCorrect: false },
         ],
     },
-
     {
         questionText: 'Ποιο από τα παρακάτω νησιά ανήκει στα Δωδεκάνησα;',
         answerOptions: [
@@ -94,7 +93,6 @@ const questions: Question[] = [
             { answerText: 'Κεφαλονιά', isCorrect: false },
         ],
     },
-
     {
         questionText: 'Ποιο είναι το βορειότερο άκρο της Ελλάδας;',
         answerOptions: [
@@ -133,6 +131,15 @@ const App = () => {
         } else {
             setShowScore(true);
         }
+    };
+
+    const handleRestart = () => {
+        setCurrentQuestion(0);
+        setScore(0);
+        setShowScore(false);
+        setSelectedOptionIndex(null);
+        // Ξεσχολίασε την παρακάτω γραμμή αν θέλεις να επιστρέφει στην αρχική οθόνη:
+        // setHasStarted(false);
     };
 
     if (!hasStarted) {
@@ -185,7 +192,12 @@ const App = () => {
             <div style={{ maxWidth: "640px", width: "100%" }}>
                 {showScore ? (
                     <div>
-                        Πέτυχες {score} από τις {questions.length} ερωτήσεις!
+                        <p>
+                            Πέτυχες {score} από τις {questions.length} ερωτήσεις!
+                        </p>
+                        <button type="button" onClick={handleRestart}>
+                            Παίξε ξανά
+                        </button>
                     </div>
                 ) : (
                     <div>
